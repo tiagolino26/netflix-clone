@@ -1,0 +1,1419 @@
+# Criando o Projeto: Frontend
+
+# 🎬 Aula 1 — Frontend da Plataforma estilo Netflix
+
+## 🎯 Tema da aula
+
+Criar a [**interface inicial da plataforma DevFlix**](https://drive.google.com/file/d/1XaS5p0_GeXlHUXKWeHIi8CiIxjA9EwGO/view?usp=sharing) usando **React**.
+
+Nesta primeira aula, o aluno ainda **não vai usar backend**.
+
+A ideia é criar a parte visual da aplicação com dados falsos, também chamados de **dados mockados**.
+
+---
+
+# ✅ Objetivo da aula
+
+Ao final da aula, o aluno terá criado uma plataforma visual com:
+
+- ✅ Tela de login
+- ✅ Página inicial estilo streaming
+- ✅ Logo no topo
+- ✅ Menu com **Filmes | Séries | Documentários**
+- ✅ Filme maior em destaque
+- ✅ Categorias de filmes
+- ✅ Cards verticais
+- ✅ Página de detalhes do filme
+
+---
+
+# 🧱 Estrutura do projeto
+
+```
+devflix-frontend/
+├── index.html
+├── package.json
+└── src/
+    ├── main.jsx
+    ├── App.jsx
+    ├── index.css
+    ├── pages/
+    │   ├── Login.jsx
+    │   ├── Home.jsx
+    │   └── MovieDetails.jsx
+    ├── components/
+    │   ├── Header.jsx
+    │   ├── FeaturedMovie.jsx
+    │   ├── MovieRow.jsx
+    │   └── MovieCard.jsx
+    └── data/
+        └── movies.js
+```
+
+---
+
+# 🧩 Resultado esperado da Aula 1
+
+O aluno deve sair com uma interface parecida com isso:
+
+```
+DEVFLIX
+
+Filmes | Séries | Documentários
+
+[Filme em destaque grande]
+Título do filme
+Descrição
+Botão Assistir
+Botão Ver detalhes
+
+Lançamentos
+[Card] [Card] [Card] [Card]
+
+Ação
+[Card] [Card] [Card] [Card]
+
+Documentários
+[Card] [Card] [Card] [Card]
+```
+
+---
+
+## Divisão da aula
+
+```
+Parte 1 — Apresentação do projeto
+Parte 2 — Criando o projeto React
+Parte 3 — Criando ou corrigindo o main.jsx
+Parte 4 — Colando o CSS completo
+Parte 5 — Limpando o projeto
+Parte 6 — Instalando o React Router
+Parte 7 — Criando os dados falsos
+Parte 8 — Configurando as rotas
+Parte 9 — Criando a tela de login
+Parte 10 — Criando a homepage
+Parte 11 — Criando o Header
+Parte 12 — Criando o filme em destaque
+Parte 13 — Criando a fileira de filmes
+Parte 14 — Criando o card do filme
+Parte 15 — Criando a página de detalhes
+Parte 16 — Testando a aplicação
+Parte 17 — Explicação dos principais conceitos
+Parte 18 — Desafio
+```
+
+---
+
+# 🚀 Parte 1 — Apresentação do projeto
+
+## Explicação para os alunos
+
+Hoje vamos começar criando a parte visual de uma plataforma parecida com a Netflix.
+
+Mas, para deixar bem simples, vamos construir uma versão didática chamada **DevFlix**.
+
+Na Aula 1, vamos focar apenas no **usuário comum** e na parte visual.
+
+---
+
+## O que vamos criar hoje
+
+```
+Tela de login
+Página inicial
+Menu superior
+Filme em destaque
+Categorias de filmes
+Cards verticais
+Tela de detalhes
+```
+
+---
+
+# ⚛️ Parte 2 — Criando o projeto React
+
+## Passo 1 — Criar o projeto
+
+No terminal, rode:
+
+```bash
+npm create vite@latest devflix-frontend
+```
+
+Escolha:
+
+```
+React
+JavaScript
+```
+
+Depois entre na pasta:
+
+```bash
+cd devflix-frontend
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Rode o projeto:
+
+```bash
+npm run dev
+```
+
+---
+
+## Explicação simples
+
+Explique para o aluno:
+
+```
+O React é a tecnologia que vamos usar para criar a interface da plataforma.
+
+O Vite é uma ferramenta que cria o projeto React de forma rápida.
+
+O npm install baixa tudo que o projeto precisa para funcionar.
+
+O npm run dev inicia o projeto no navegador.
+```
+
+---
+
+# 🛠️ Parte 3 — Criando o arquivo main.jsx
+
+Esse passo é muito importante.
+
+---
+
+## Passo 1 — Criar o arquivo main.jsx
+
+Dentro da pasta `src`, crie o arquivo:
+
+```
+main.jsx
+```
+
+---
+
+## Passo 2 — Colar o código
+
+Cole isso dentro do arquivo `main.jsx`:
+
+```jsx
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App.jsx";
+import "./index.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+```
+
+---
+
+## Explicação didática
+
+Explique assim para os alunos:
+
+```
+O main.jsx é o arquivo principal do React.
+
+Ele é responsável por pegar o componente App.jsx e mostrar dentro da div root que existe no index.html.
+
+Se esse arquivo não existir, o React não consegue iniciar o projeto.
+```
+
+---
+
+# 🎨 Parte 4 — Colando o CSS completo
+
+Agora vamos corrigir o visual da aplicação.
+
+Dentro da pasta `src`, abra o arquivo:
+
+```
+index.css
+```
+
+Apague tudo que estiver dentro dele e cole o CSS completo abaixo:
+
+```css
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #111;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ========================= */
+/* LOGIN */
+/* ========================= */
+
+.login-page {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(to bottom, #00000099, #000000),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1200&q=80");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-box {
+  width: 350px;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 40px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-box h1 {
+  color: #e50914;
+  font-size: 36px;
+  letter-spacing: 1px;
+}
+
+.login-box h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.login-box input {
+  padding: 14px;
+  border: none;
+  outline: none;
+  border-radius: 4px;
+  background-color: #333;
+  color: white;
+  font-size: 15px;
+}
+
+.login-box input::placeholder {
+  color: #aaa;
+}
+
+.login-box button {
+  padding: 14px;
+  background-color: #e50914;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+.login-box button:hover {
+  background-color: #f40612;
+}
+
+.login-help {
+  font-size: 13px;
+  color: #aaa;
+  line-height: 1.4;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+.header {
+  width: 100%;
+  height: 70px;
+  padding: 0 40px;
+  background-color: #111;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.header h1 {
+  color: #e50914;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+.header nav {
+  display: flex;
+  gap: 24px;
+}
+
+.header nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.header nav a:hover {
+  color: #bbb;
+}
+
+/* ========================= */
+/* FILME EM DESTAQUE */
+/* ========================= */
+
+.featured {
+  height: 600px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+}
+
+.featured-content {
+  max-width: 520px;
+  margin-top: 70px;
+}
+
+.featured-content h2 {
+  font-size: 56px;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.featured-content p {
+  font-size: 18px;
+  color: #ddd;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.featured-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.featured-buttons button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.featured-buttons button:first-child {
+  background-color: white;
+  color: black;
+}
+
+.featured-buttons button:first-child:hover {
+  background-color: #ddd;
+}
+
+.featured-buttons button:last-child {
+  background-color: rgba(100, 100, 100, 0.7);
+  color: white;
+}
+
+.featured-buttons button:last-child:hover {
+  background-color: rgba(130, 130, 130, 0.8);
+}
+
+/* ========================= */
+/* CONTEÚDO DA HOME */
+/* ========================= */
+
+.content {
+  padding: 20px 40px 60px;
+}
+
+.movie-row {
+  margin-bottom: 36px;
+}
+
+.movie-row h2 {
+  margin-bottom: 16px;
+  font-size: 24px;
+}
+
+.movie-list {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.movie-list::-webkit-scrollbar {
+  height: 8px;
+}
+
+.movie-list::-webkit-scrollbar-track {
+  background: #222;
+}
+
+.movie-list::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 8px;
+}
+
+.movie-list::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+/* ========================= */
+/* CARD DO FILME */
+/* ========================= */
+
+.movie-card {
+  min-width: 180px;
+  max-width: 180px;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.movie-card h3 {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.movie-card span {
+  font-size: 13px;
+  color: #aaa;
+  text-transform: capitalize;
+}
+
+/* ========================= */
+/* PÁGINA DE DETALHES */
+/* ========================= */
+
+.details-page {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  padding: 140px 40px 40px;
+}
+
+.details-content {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.details-content h1 {
+  font-size: 52px;
+  line-height: 1.1;
+}
+
+.details-content p {
+  color: #ddd;
+  line-height: 1.5;
+  font-size: 18px;
+}
+
+.details-content span {
+  color: #ccc;
+  font-size: 15px;
+}
+
+.details-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.details-buttons button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.details-buttons button:first-child {
+  background-color: #e50914;
+  color: white;
+}
+
+.details-buttons button:first-child:hover {
+  background-color: #f40612;
+}
+
+.details-buttons button:last-child {
+  background-color: #333;
+  color: white;
+}
+
+.details-buttons button:last-child:hover {
+  background-color: #444;
+}
+
+/* ========================= */
+/* RESPONSIVO */
+/* ========================= */
+
+@media (max-width: 768px) {
+  .header {
+    height: auto;
+    padding: 16px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header nav {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .featured {
+    height: 520px;
+    padding: 0 20px;
+  }
+
+  .featured-content {
+    margin-top: 110px;
+  }
+
+  .featured-content h2 {
+    font-size: 38px;
+  }
+
+  .featured-content p {
+    font-size: 16px;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  .movie-card {
+    min-width: 150px;
+    max-width: 150px;
+  }
+
+  .movie-card img {
+    height: 225px;
+  }
+
+  .details-page {
+    padding: 150px 20px 40px;
+  }
+
+  .details-content h1 {
+    font-size: 38px;
+  }
+
+  .login-box {
+    width: 90%;
+    padding: 30px;
+  }
+}
+```
+
+---
+
+## Explicação didática
+
+Explique:
+
+```
+O CSS é responsável pelo visual da aplicação.
+
+Aqui estamos definindo cores, tamanhos, espaçamentos, imagens de fundo, cards, botões e responsividade.
+
+Agora não vamos mais adicionar CSS separado em cada etapa.
+
+Todo o visual já está pronto dentro do index.css.
+```
+
+---
+
+# 🧹 Parte 5 — Limpando o projeto
+
+Abra o projeto no VS Code e limpe os arquivos iniciais.
+
+Dentro de `src`, deixe assim:
+
+```
+src/
+├── components/
+├── data/
+├── pages/
+├── App.jsx
+├── main.jsx
+└── index.css
+```
+
+Crie as pastas:
+
+```
+components
+pages
+data
+```
+
+---
+
+# 🧭 Parte 6 — Instalando o React Router
+
+Vamos usar rotas para navegar entre as páginas.
+
+No terminal:
+
+```bash
+npm install react-router-dom
+```
+
+---
+
+## Explicação simples
+
+Explique assim:
+
+```
+O React Router permite criar várias páginas dentro do React.
+
+Por exemplo:
+
+/login
+/home
+/movie/1
+```
+
+Mesmo sendo um único projeto React, ele simula várias páginas.
+
+---
+
+# 🎞️ Parte 7 — Criando os dados falsos
+
+Agora vamos criar os filmes de exemplo.
+
+Dentro da pasta `src/data`, crie o arquivo:
+
+```
+movies.js
+```
+
+Cole:
+
+```jsx
+export const movies = [
+  {
+    id: 1,
+    title: "Código Sombrio",
+    description: "Um jovem programador descobre uma falha perigosa em um sistema global.",
+    type: "filme",
+    category: "Lançamentos",
+    coverImage: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba",
+    bannerImage: "https://images.unsplash.com/photo-1524985069026-dd778a71c7b4",
+    featured: true
+  },
+  {
+    id: 2,
+    title: "Terminal Zero",
+    description: "Uma equipe precisa impedir um ataque digital antes da meia-noite.",
+    type: "filme",
+    category: "Ação",
+    coverImage: "https://images.unsplash.com/photo-1536440136628-849c177e76a1",
+    bannerImage: "https://images.unsplash.com/photo-1524985069026-dd778a71c7b4",
+    featured: false
+  },
+  {
+    id: 3,
+    title: "Dados Ocultos",
+    description: "Um documentário sobre o poder dos dados na sociedade moderna.",
+    type: "documentario",
+    category: "Documentários",
+    coverImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+    bannerImage: "https://images.unsplash.com/photo-1497366754035-f200968a6e72",
+    featured: false
+  },
+  {
+    id: 4,
+    title: "Bug Infinito",
+    description: "Uma série de comédia sobre uma equipe de desenvolvedores iniciantes.",
+    type: "serie",
+    category: "Séries",
+    coverImage: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4",
+    bannerImage: "https://images.unsplash.com/photo-1519389950473-47ba0277781c",
+    featured: false
+  }
+];
+```
+
+---
+
+## Explicação para os alunos
+
+Diga:
+
+```
+Como ainda não temos backend, vamos fingir que esses dados vieram do banco.
+
+Isso é muito comum no frontend.
+
+Primeiro montamos a tela com dados falsos.
+Depois conectamos com a API real.
+```
+
+---
+
+# 🛣️ Parte 8 — Configurando as rotas
+
+Abra o arquivo `App.jsx` e configure as páginas.
+
+```jsx
+// Importa as ferramentas de rotas do React Router
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+// Importa as páginas que serão usadas nas rotas
+import Login from "./pages/Login";
+import Home from "./pages/Home";
+import MovieDetails from "./pages/MovieDetails";
+
+function App() {
+  return (
+    // BrowserRouter ativa o sistema de rotas no React
+    <BrowserRouter>
+
+      {/* Routes agrupa todas as rotas da aplicação */}
+      <Routes>
+
+        {/* Rota da tela inicial/login */}
+        <Route path="/" element={<Login />} />
+
+        {/* Rota da página principal após o login */}
+        <Route path="/home" element={<Home />} />
+
+        {/* 
+          Rota da página de detalhes do filme.
+          O :id representa o id do filme que vem pela URL.
+          Exemplo: /movie/1
+        */}
+        <Route path="/movie/:id" element={<MovieDetails />} />
+
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+// Exporta o App para ser usado no main.jsx
+export default App;
+```
+
+Agora crie os arquivos:
+
+```
+src/pages/Login.jsx
+src/pages/Home.jsx
+src/pages/MovieDetails.jsx
+```
+
+---
+
+# 🔐 Parte 9 — Criando a tela de login
+
+![image.png](attachment:e6597099-89c4-4ab9-ae8c-d9c46afb7d53:image.png)
+
+No arquivo `Login.jsx`:
+
+```jsx
+import { useState } from "react"; // Importa o useState para guardar valores que mudam na tela
+import { useNavigate } from "react-router-dom"; // Importa o useNavigate para mudar de página pelo código
+import "../index.css"; // Importa o arquivo CSS com os estilos da aplicação
+
+function Login() {
+  const [email, setEmail] = useState(""); // Guarda o email digitado pelo usuário
+  const [password, setPassword] = useState(""); // Guarda a senha digitada pelo usuário
+
+  const navigate = useNavigate(); // Cria a função navigate para redirecionar o usuário
+
+  function handleLogin(event) { // Função executada quando o formulário é enviado
+    event.preventDefault(); // Impede a página de recarregar ao enviar o formulário
+
+    if (email === "user@devflix.com" && password === "123456") { // Verifica se email e senha estão corretos
+      navigate("/home"); // Envia o usuário para a página home
+    } else { // Caso email ou senha estejam errados
+      alert("Email ou senha inválidos"); // Mostra uma mensagem de erro
+    }
+  }
+
+  return (
+    <div className="login-page"> {/* Container principal da tela de login */}
+      <form className="login-box" onSubmit={handleLogin}> {/* Formulário de login */}
+
+        <h1>DEVFLIX</h1> {/* Logo da plataforma */}
+        <h2>Entrar</h2> {/* Título da tela */}
+
+        <input
+          type="email" // Define o campo como email
+          placeholder="Digite seu email" // Texto que aparece antes do usuário digitar
+          value={email} // Mostra no campo o valor salvo no estado email
+          onChange={(event) => setEmail(event.target.value)} // Atualiza o email quando o usuário digita
+        />
+
+        <input
+          type="password" // Define o campo como senha
+          placeholder="Digite sua senha" // Texto que aparece antes do usuário digitar
+          value={password} // Mostra no campo o valor salvo no estado password
+          onChange={(event) => setPassword(event.target.value)} // Atualiza a senha quando o usuário digita
+        />
+
+        <button type="submit">Entrar</button> {/* Botão que envia o formulário */}
+
+        <p className="login-help"> {/* Texto de ajuda com o login de teste */}
+          Use: user@devflix.com / 123456
+        </p>
+      </form>
+    </div>
+  );
+}
+
+export default Login; // Exporta o componente Login para ser usado em outros arquivos
+```
+
+---
+
+## Explicação didática
+
+```
+useState guarda informações digitadas pelo usuário.
+
+email guarda o email digitado.
+
+password guarda a senha digitada.
+
+handleLogin é a função executada quando o usuário clica em Entrar.
+
+useNavigate serve para mudar de página pelo código.
+```
+
+---
+
+# 🏠 Parte 10 — Criando a homepage
+
+![image.png](attachment:9912a705-2d43-4906-8338-aeaa35dd6a12:image.png)
+
+No arquivo `Home.jsx`:
+
+```jsx
+import { movies } from "../data/movies"; // Importa a lista de filmes falsos
+import Header from "../components/Header"; // Importa o componente do topo da página
+import FeaturedMovie from "../components/FeaturedMovie"; // Importa o componente do filme em destaque
+import MovieRow from "../components/MovieRow"; // Importa o componente das fileiras de filmes
+
+function Home() {
+  const featuredMovie = movies.find((movie) => movie.featured === true); // Procura o filme marcado como destaque
+
+  const categories = ["Lançamentos", "Ação", "Séries", "Documentários"]; // Lista das categorias que vão aparecer na tela
+
+  return (
+    <div> {/* Container principal da página home */}
+      <Header /> {/* Mostra o menu superior */}
+
+      <FeaturedMovie movie={featuredMovie} /> {/* Mostra o filme em destaque */}
+
+      <main className="content"> {/* Área principal onde ficam as categorias */}
+        {categories.map((category) => { // Percorre cada categoria da lista
+          const filteredMovies = movies.filter( // Cria uma lista apenas com filmes da categoria atual
+            (movie) => movie.category === category // Verifica se a categoria do filme é igual à categoria atual
+          );
+
+          return (
+            <MovieRow
+              key={category} // Identificação única para cada fileira
+              title={category} // Envia o nome da categoria para a fileira
+              movies={filteredMovies} // Envia os filmes filtrados para a fileira
+            />
+          );
+        })}
+      </main>
+    </div>
+  );
+}
+
+export default Home; // Exporta o componente Home para ser usado nas rotas
+```
+
+---
+
+## Explicação didática
+
+```
+movies.find procura um único filme.
+
+Aqui estamos procurando o filme que tem featured igual a true.
+
+movies.filter cria uma nova lista com os filmes daquela categoria.
+
+map serve para repetir elementos na tela.
+```
+
+---
+
+# 🧭 Parte 11 — Criando o Header
+
+![image.png](attachment:91c33da5-f92a-4ddc-9526-1bb40048af5d:image.png)
+
+Crie o arquivo:
+
+```
+src/components/Header.jsx
+```
+
+Código:
+
+```jsx
+function Header() {
+  return (
+    <header className="header"> {/* Cabeçalho principal da página */}
+      <h1>DEVFLIX</h1> {/* Logo ou nome da plataforma */}
+
+      <nav> {/* Menu de navegação */}
+        <a href="#filmes">Filmes</a> {/* Link para a seção de filmes */}
+        <a href="#series">Séries</a> {/* Link para a seção de séries */}
+        <a href="#documentarios">Documentários</a> {/* Link para a seção de documentários */}
+      </nav>
+    </header>
+  );
+}
+
+export default Header; // Exporta o componente Header para ser usado em outras páginas
+```
+
+---
+
+## Explicação didática
+
+```
+O Header é o topo da aplicação.
+
+Ele aparece na homepage e também na página de detalhes.
+
+Por isso criamos ele como um componente separado.
+```
+
+---
+
+# 🌟 Parte 12 — Criando o filme em destaque
+
+![image.png](attachment:942c0904-5cea-453a-95f4-99b938b24604:image.png)
+
+Crie o arquivo:
+
+```
+src/components/FeaturedMovie.jsx
+```
+
+Código:
+
+```jsx
+import { useNavigate } from "react-router-dom"; // Importa o useNavigate para mudar de página pelo código
+
+function FeaturedMovie({ movie }) { // Recebe o filme em destaque por props
+  const navigate = useNavigate(); // Cria a função navigate para redirecionar o usuário
+
+  if (!movie) { // Verifica se não existe filme em destaque
+    return null; // Se não tiver filme, não mostra nada na tela
+  }
+
+  return (
+    <section
+      className="featured" // Classe CSS da área do filme em destaque
+      style={{
+        backgroundImage: `linear-gradient(to right, #111 30%, transparent), url(${movie.bannerImage})` // Define a imagem de fundo com um degradê escuro por cima
+      }}
+    >
+      <div className="featured-content"> {/* Área do texto do filme em destaque */}
+        <h2>{movie.title}</h2> {/* Mostra o título do filme */}
+        <p>{movie.description}</p> {/* Mostra a descrição do filme */}
+
+        <div className="featured-buttons"> {/* Área dos botões */}
+          <button>Assistir</button> {/* Botão visual de assistir */}
+          <button onClick={() => navigate(`/movie/${movie.id}`)}> {/* Ao clicar, vai para a página de detalhes do filme */}
+            Ver detalhes
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default FeaturedMovie; // Exporta o componente FeaturedMovie para ser usado em outras páginas
+```
+
+---
+
+## Explicação didática
+
+```
+Esse componente mostra o filme principal da homepage.
+
+Ele recebe o filme por props.
+
+O botão Ver detalhes usa navigate para levar o usuário para a página daquele filme.
+```
+
+---
+
+# 🎬 Parte 13 — Criando a fileira de filmes
+
+![image.png](attachment:b8c1d675-eded-4f07-9fa5-b08d596469f7:image.png)
+
+Crie o arquivo:
+
+```
+src/components/MovieRow.jsx
+```
+
+Código:
+
+```jsx
+import MovieCard from "./MovieCard"; // Importa o componente que mostra cada card de filme
+
+function MovieRow({ title, movies }) { // Recebe o título da categoria e a lista de filmes por props
+  if (movies.length === 0) { // Verifica se a lista de filmes está vazia
+    return null; // Se não tiver filmes, não mostra essa fileira na tela
+  }
+
+  return (
+    <section className="movie-row"> {/* Seção de uma categoria de filmes */}
+      <h2>{title}</h2> {/* Mostra o nome da categoria */}
+
+      <div className="movie-list"> {/* Área onde os cards dos filmes ficam organizados */}
+        {movies.map((movie) => ( // Percorre a lista de filmes
+          <MovieCard key={movie.id} movie={movie} /> // Mostra um card para cada filme
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default MovieRow; // Exporta o componente MovieRow para ser usado em outras páginas
+
+```
+
+---
+
+## Explicação didática
+
+```
+O MovieRow representa uma fileira de filmes.
+
+Cada fileira recebe um título, como Lançamentos ou Ação.
+
+Depois usamos map para mostrar vários cards dentro dela.
+```
+
+---
+
+# 🃏 Parte 14 — Criando o card do filme
+
+![image.png](attachment:db109bc7-0c45-437c-9321-8f22d13eabca:image.png)
+
+Crie o arquivo:
+
+```
+src/components/MovieCard.jsx
+```
+
+Código:
+
+```jsx
+import { useNavigate } from "react-router-dom"; // Importa o useNavigate para mudar de página pelo código
+
+function MovieCard({ movie }) { // Recebe as informações do filme por props
+  const navigate = useNavigate(); // Cria a função navigate para redirecionar o usuário
+
+  return (
+    <div
+      className="movie-card" // Classe CSS do card do filme
+      onClick={() => navigate(`/movie/${movie.id}`)} // Ao clicar no card, vai para a página de detalhes do filme
+    >
+      <img src={movie.coverImage} alt={movie.title} /> {/* Mostra a imagem de capa do filme */}
+      <h3>{movie.title}</h3> {/* Mostra o título do filme */}
+      <span>{movie.type}</span> {/* Mostra o tipo: filme, série ou documentário */}
+    </div>
+  );
+}
+
+export default MovieCard; // Exporta o componente MovieCard para ser usado em outros arquivos
+
+```
+
+---
+
+## Explicação didática
+
+```
+O MovieCard representa cada filme da tela.
+
+Quando o usuário clica no card, ele é levado para a página de detalhes daquele filme.
+
+Cada card recebe as informações do filme usando props.
+```
+
+---
+
+# 📄 Parte 15 — Criando a página de detalhes
+
+![image.png](attachment:f0fcd665-06b4-4200-a532-a067b9931331:image.png)
+
+No arquivo `MovieDetails.jsx`:
+
+```jsx
+import { useParams, useNavigate } from "react-router-dom"; // Importa ferramentas para pegar dados da URL e navegar entre páginas
+import { movies } from "../data/movies"; // Importa a lista de filmes falsos
+import Header from "../components/Header"; // Importa o componente do cabeçalho
+
+function MovieDetails() {
+  const { id } = useParams(); // Pega o id do filme que veio pela URL
+  const navigate = useNavigate(); // Cria a função navigate para redirecionar o usuário
+
+  const movie = movies.find((item) => item.id === Number(id)); // Procura na lista o filme que tem o mesmo id da URL
+
+  if (!movie) { // Verifica se o filme não foi encontrado
+    return (
+      <div> {/* Container principal da página */}
+        <Header /> {/* Mostra o cabeçalho */}
+
+        <div className="details-page"> {/* Área da página de detalhes */}
+          <h2>Filme não encontrado</h2> {/* Mensagem de erro caso o filme não exista */}
+          <button onClick={() => navigate("/home")}>Voltar</button> {/* Botão para voltar para a home */}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div> {/* Container principal da página */}
+      <Header /> {/* Mostra o cabeçalho */}
+
+      <section
+        className="details-page" // Classe CSS da página de detalhes
+        style={{
+          backgroundImage: `linear-gradient(to right, #111 40%, transparent), url(${movie.bannerImage})` // Define a imagem de fundo com degradê escuro
+        }}
+      >
+        <div className="details-content"> {/* Área com as informações do filme */}
+          <h1>{movie.title}</h1> {/* Mostra o título do filme */}
+          <p>{movie.description}</p> {/* Mostra a descrição do filme */}
+
+          <span>Categoria: {movie.category}</span> {/* Mostra a categoria do filme */}
+          <span>Tipo: {movie.type}</span> {/* Mostra o tipo do conteúdo */}
+
+          <div className="details-buttons"> {/* Área dos botões */}
+            <button>Assistir agora</button> {/* Botão visual de assistir */}
+            <button onClick={() => navigate("/home")}>Voltar</button> {/* Botão para voltar para a home */}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default MovieDetails; // Exporta o componente MovieDetails para ser usado em outras páginas
+```
+
+---
+
+## Explicação didática
+
+```
+useParams pega o id que vem pela URL.
+
+Exemplo:
+
+/movie/1
+
+Nesse caso, o id é 1.
+
+Depois usamos find para procurar o filme com aquele id dentro da lista de filmes.
+```
+
+---
+
+# Parte 16 — Teste da aplicação
+
+Agora teste com os alunos.
+
+## Teste 1
+
+Entrar na aplicação:
+
+```
+http://localhost:5173
+```
+
+---
+
+## Teste 2
+
+Fazer login com:
+
+```
+email: user@devflix.com
+senha: 123456
+```
+
+---
+
+## Teste 3
+
+Verificar se abriu a homepage.
+
+---
+
+## Teste 4
+
+Clicar no botão:
+
+```
+Ver detalhes
+```
+
+---
+
+## Teste 5
+
+Clicar em um card de filme.
+
+---
+
+## Teste 6
+
+Voltar para a homepage.
+
+---
+
+# 🧠 Parte 17 — Explicação dos principais conceitos
+
+## O que é componente?
+
+Explique:
+
+```
+Componente é uma parte reutilizável da tela.
+
+Por exemplo:
+
+Header
+FeaturedMovie
+MovieCard
+MovieRow
+```
+
+Em vez de escrever tudo dentro de uma página só, separamos em partes menores.
+
+---
+
+## O que é props?
+
+Explique:
+
+```
+Props são informações que um componente recebe.
+
+Por exemplo, o MovieCard recebe um filme:
+
+<MovieCard movie={movie} />
+
+Assim, o mesmo card pode mostrar vários filmes diferentes.
+```
+
+---
+
+## O que é estado?
+
+Explique:
+
+```
+Estado é uma informação que pode mudar na tela.
+
+No login, email e senha são estados.
+
+Quando o usuário digita, o valor muda.
+```
+
+---
+
+## O que é rota?
+
+Explique:
+
+```
+Rota é o caminho de uma página.
+
+Exemplo:
+
+/login
+/home
+/movie/1
+```
+
+---
+
+## O que são dados mockados?
+
+Explique:
+
+```
+São dados falsos usados para montar a tela antes do backend estar pronto.
+
+Hoje usamos o arquivo movies.js.
+
+Na próxima aula, esses dados virão do Node.js.
+```
+
+---
+
+# 🏁 Parte 18 — Desafio da aula
+
+## Desafio
+
+Adicionar filmes reais no arquivo `movies.js`.
+
+Cada filme deve ter:
+
+```
+id
+title
+description
+type
+category
+coverImage
+bannerImage
+featured
+```
+
+Depois, veja se os filmes aparecem automaticamente na homepage.
